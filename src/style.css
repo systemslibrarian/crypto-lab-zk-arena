@@ -735,3 +735,13 @@ main:focus {
     }
   }
 }
+
+/* Dated shared advisory copy; dismissal lasts for the current page view. */
+.curve-status-notice{flex:1 1 100%;width:100%;min-width:0;border:1px solid var(--ink-soft);border-radius:10px;padding:1rem;color:var(--ink);background:var(--panel);line-height:1.6;}
+.curve-status-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+.curve-status-heading h2{margin:0;font-size:1.2rem;color:var(--ink-strong);}
+.curve-status-dismiss{font:inherit;line-height:1.4;min-height:44px;padding:.5rem .75rem;border:1px solid var(--ink-soft);border-radius:6px;background:var(--panel);color:var(--ink-strong);cursor:pointer;}
+.curve-status-notice h3{font-size:.95rem;margin:1rem 0 .4rem;color:var(--ink-strong);}
+.curve-status-notice ul,.curve-reading-list{padding-left:1.4rem;}
+.curve-status-notice li+li,.curve-reading-list li+li{margin-top:.75rem;}
+.curve-status-notice a,.curve-reading-list a{overflow-wrap:anywhere;}

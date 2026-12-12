@@ -61,7 +61,7 @@ export const DIMENSIONS: Dimension[] = [
 		snark: 'varies: pairings, IPA, FRI, and more',
 		stark: 'FRI + hash-based commitments',
 		winner: 'tie',
-		detail: 'The acronym does not determine the assumption set. Groth16 uses pairings, Halo-style SNARKs use discrete-log-based IPA commitments, and Plonky2 is a SNARK using FRI. Compare the concrete protocol, hash, field, model and parameters.',
+		detail: 'The acronym does not determine the assumption set. Groth16 uses pairings, Halo-style SNARKs use discrete-log-based IPA commitments, and Plonky2 is a SNARK using FRI. Compare the concrete protocol, hash, field, model and parameters. OFFICIAL ACTION: the December 2026 BN254 warning concerns classical attackers too; see the dated notice.',
 	},
 	{
 		id: 'maturity',
@@ -112,10 +112,10 @@ export interface UseCase {
 export const QUESTIONS: UseCase[] = [
 	{
 		id: 'pq',
-		prompt: 'Do you need to stay secure against future quantum computers?',
+		prompt: 'Do your requirements include post-quantum protection?',
 		options: [
-			{ label: 'Yes \u2014 long-lived security matters', weight: { snark: 0, stark: 3 } },
-			{ label: 'No \u2014 classical security is fine', weight: { snark: 2, stark: 0 } },
+			{ label: 'Yes \u2014 include quantum resistance', weight: { snark: 0, stark: 3 } },
+			{ label: 'No \u2014 it is not one of my requirements', weight: { snark: 2, stark: 0 } },
 		],
 	},
 	{

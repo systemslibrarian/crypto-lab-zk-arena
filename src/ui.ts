@@ -58,7 +58,7 @@ function escapeHtml(s: string): string {
 const GLOSSARY: Record<string, string> = {
 	fri: 'FRI (Fast Reed–Solomon IOP of Proximity): a hash-based test that a committed polynomial has low degree. It gives STARKs their transparency (no trusted setup) but makes proofs larger — the source of the STARK size penalty.',
 	merkle: 'Merkle authentication path: the list of sibling hashes proving one leaf belongs to a hash tree with a known root. STARK proofs are mostly these paths, which is why their size grows with the computation.',
-	pairing: 'Pairing: a special bilinear map on an elliptic curve, e(g^a, g^b) = e(g,g)^{ab}. It lets a SNARK verifier check a relation in a tiny constant-size proof — but pairings break under a quantum computer, so pairing-based SNARKs are not post-quantum.',
+	pairing: 'Pairing: a bilinear map on elliptic-curve groups, e(g^a, g^b) = e(g,g)^{ab}. It enables compact proof checks. Security depends on the curve and protocol; see the dated notice. A sufficiently large quantum computer would defeat its discrete-log assumption.',
 	ipa: 'IPA (inner-product argument): a way to prove an inner product relation without a pairing or a trusted setup (used by Halo2, Bulletproofs). It removes the ceremony at the cost of slower verification: what is logarithmic is the proof size, while the verifier’s work stays linear in the statement size rather than constant (Bulletproofs, ePrint 2017/1066, §3.1).',
 	recursion: 'Recursive composition: a proof that verifies another proof. It lets systems compress an unbounded computation into one small final proof — the trick behind rollups and Plonky2.',
 	pcp: 'PCP theorem (1992): proved that any NP statement has a proof you can be convinced of by spot-checking a few random bits. Every modern succinct proof is a practical descendant of this idea.',
@@ -134,12 +134,21 @@ function renderHero(): HTMLElement {
     <div class="cl-hero-why" role="group" aria-label="Why it matters">
       <span class="cl-hero-why-label">WHY IT MATTERS</span>
       <p class="cl-hero-why-text">
-        SNARKs and STARKs sit behind rollups and private ledgers, and the choice locks in
-        real costs: a trusted-setup ceremony you must trust forever, on-chain fees that scale
-        with proof size, and whether your system survives a future quantum adversary.
+        SNARKs and STARKs sit behind rollups and private ledgers. Choosing a system means
+        checking its concrete assumptions, curve, setup, and costs. The December 2026 BN254
+        warning concerns classical attackers too; a family label or a quiz score cannot establish security.
       </p>
     </div>
   `;
+	const template = document.querySelector<HTMLTemplateElement>('#curve-status-template');
+	if (template) hero.appendChild(template.content.cloneNode(true));
+	hero.querySelector('#curve-status-dismiss')?.addEventListener('click', () => {
+		const notice = hero.querySelector<HTMLElement>('#curve-status-2026-12');
+		if (notice) notice.hidden = true;
+		const heading = hero.querySelector('h1');
+		heading?.setAttribute('tabindex', '-1');
+		heading?.focus();
+	});
 	return hero;
 }
 
@@ -1557,7 +1566,7 @@ function renderRecommender(): HTMLElement {
       <div>
         <p class="section-kicker">Recommender</p>
         <h2 id="recommender-heading">Pick Your Use Case</h2>
-        <p class="section-footnote">This heuristic suggests a starting point, not a measured performance ranking. Circuit size alone gives neither family an advantage; benchmark your workload, backend, security target and machine. Your answers are saved in the URL — copy the link to share your result.</p>
+        <p class="section-footnote">OFFICIAL ACTION: the Ethereum Foundation warns against BN254 even for classical attackers. This quiz compares preferences; review the concrete protocol and curve separately. Benchmark your workload, backend, security target and machine. Your answers are saved in the URL — copy the link to share your result.</p>
       </div>
     </div>
     <div class="quiz" role="form" aria-labelledby="recommender-heading"></div>
@@ -1607,8 +1616,8 @@ function renderRecommender(): HTMLElement {
 			lead === 'tie'
 				? 'It’s a genuine toss-up — your needs pull both ways. Re-weight by what matters most.'
 				: lead === 'snark'
-					? 'Your priorities point toward a <strong>zk-SNARK</strong> — small proofs and mature tooling outweigh the setup and quantum tradeoffs for you.'
-					: 'Your priorities point toward a <strong>zk-STARK</strong> — transparency or plausible post-quantum security matter more than proof size for you.';
+					? 'Your preferences favour <strong>zk-SNARK</strong> tradeoffs. This score does not approve any curve or implementation.'
+					: 'Your preferences favour <strong>zk-STARK</strong> tradeoffs. This score does not establish the security of a concrete system.';
 		result.innerHTML = `
       <p class="sr-only">Current recommendation: ${snarkPct}% SNARK, ${starkPct}% STARK.</p>
       <div class="result-bar" role="img" aria-label="Recommendation balance: ${snarkPct}% SNARK, ${starkPct}% STARK">
@@ -1859,6 +1868,8 @@ function renderFooter(): HTMLElement {
     </p>
     <p class="scripture">“So whether you eat or drink or whatever you do, do it all for the glory of God.” — 1 Corinthians 10:31</p>
   `;
+	const reading = document.querySelector<HTMLTemplateElement>('#curve-reading-template');
+	if (reading) footer.prepend(reading.content.cloneNode(true));
 	return footer;
 }
 
