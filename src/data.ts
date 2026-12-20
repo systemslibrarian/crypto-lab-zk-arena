@@ -53,7 +53,7 @@ export const DIMENSIONS: Dimension[] = [
 		snark: 'usually NOT pq-secure',
 		stark: 'plausibly pq-secure',
 		winner: 'stark',
-		detail: 'Quantum computers exist today. The risk to pairing- and discrete-log-based SNARKs requires a much larger, fault-tolerant machine. Transparent FRI-based systems replace those algebraic commitments with hash-based ones and are plausibly post-quantum, subject to the hash, security model and parameters.',
+		detail: 'Quantum computers exist. Pairing-based SNARKs face a larger, fault-tolerant machine. FRI is plausibly post-quantum given suitable hashes, models and parameters.',
 	},
 	{
 		id: 'assumptions',
