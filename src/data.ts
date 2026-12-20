@@ -53,7 +53,7 @@ export const DIMENSIONS: Dimension[] = [
 		snark: 'usually NOT pq-secure',
 		stark: 'plausibly pq-secure',
 		winner: 'stark',
-		detail: 'Quantum computers exist. Even a fault-tolerant one may be too small or slow for Q-Day, when it could compromise the public-key assumptions of deployed pairing-based SNARKs. FRI is plausibly post-quantum given suitable hashes, models and parameters.',
+		detail: 'Quantum computers exist. Even a fault-tolerant one can be too small for Q-Day. FRI is plausibly post-quantum given suitable hashes, models and parameters.',
 	},
 	{
 		id: 'assumptions',
