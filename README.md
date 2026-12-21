@@ -86,7 +86,7 @@ npm install
 npm run dev
 ```
 
-## Further reading
+## Curve status sources
 
 - [Curve status · Dec 2026 — shared dated notice and source links](https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md).
 - [Ethereum Foundation, BN254 security warning (6 December 2026)](https://blog.ethereum.org/2026/12/06/bn254-security-warning) — **OFFICIAL ACTION**; the advisory supplies no attack, cost, or security level.
@@ -157,3 +157,15 @@ Jens Ernstberger et al., *zk-Bench: A Toolset for Comparative Evaluation and Per
 [nyt]: https://www.nytimes.com/2026/12/07/us/politics/nsa-encryption-ai.html
 [nyt-copy]: https://www.inquirer.com/news/nation-world/ai-national-security-break-encryption-elliptic-curve-cryptography-anthropic-openai-china-20261208.html
 [joint]: https://www.anthropic.com/news/joint-statement-cryptography
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **Schnorr identification and signatures.** C. P. Schnorr. Efficient signature generation by smart cards. Journal of Cryptology, 1991, pp. 161-174. [doi:10.1007/BF00196725](https://doi.org/10.1007/BF00196725). Published construction reference for the interactive identification example; the demo’s declared group and teaching adaptations are separately scoped.
+- **Pairing-based succinct arguments.** Jens Groth. On the Size of Pairing-Based Non-interactive Arguments. Advances in Cryptology – EUROCRYPT 2016, 2016, pp. 305-326. [doi:10.1007/978-3-662-49896-5_11](https://doi.org/10.1007/978-3-662-49896-5_11). Original Groth16 construction paper cited for the proof-system comparison.
+- **Transparent proof construction.** Eli Ben-Sasson, Iddo Bentov, Yinon Horesh, Michael Riabzev. Scalable, transparent, and post-quantum secure computational integrity. Cryptology ePrint Archive, Report 2018/046, 2018. [Author-hosted report](https://starkware.co/wp-content/uploads/2022/05/STARK-paper.pdf). Original STARK report cited for the transparent proof-system comparison.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

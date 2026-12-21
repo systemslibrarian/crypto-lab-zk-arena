@@ -1,0 +1,29 @@
+[
+  {
+    "label": "Schnorr identification and signatures",
+    "citation": "C. P. Schnorr. Efficient signature generation by smart cards. Journal of Cryptology, 1991, pp. 161-174.",
+    "doi": "10.1007/BF00196725",
+    "catalogId": "CL17487",
+    "checkedUtc": "2026-12-21",
+    "note": "Published construction reference for the interactive identification example; the demo’s declared group and teaching adaptations are separately scoped."
+  },
+  {
+    "label": "Pairing-based succinct arguments",
+    "citation": "Jens Groth. On the Size of Pairing-Based Non-interactive Arguments. Advances in Cryptology – EUROCRYPT 2016, 2016, pp. 305-326.",
+    "doi": "10.1007/978-3-662-49896-5_11",
+    "catalogId": "CL240",
+    "checkedUtc": "2026-12-21",
+    "note": "Original Groth16 construction paper cited for the proof-system comparison."
+  },
+  {
+    "label": "Transparent proof construction",
+    "citation": "Eli Ben-Sasson, Iddo Bentov, Yinon Horesh, Michael Riabzev. Scalable, transparent, and post-quantum secure computational integrity. Cryptology ePrint Archive, Report 2018/046, 2018.",
+    "doi": null,
+    "catalogId": "EP2018-0046",
+    "checkedUtc": "2026-12-21",
+    "officialSource": "https://starkware.co/wp-content/uploads/2022/05/STARK-paper.pdf",
+    "linkLabel": "Author-hosted report",
+    "noDoiReason": "No DOI has been verified for the cited ePrint report. The author-hosted copy’s title page is dated 6 March 2018; no file-equivalence claim with later archive revisions is made.",
+    "note": "Original STARK report cited for the transparent proof-system comparison."
+  }
+]
