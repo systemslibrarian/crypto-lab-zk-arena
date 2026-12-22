@@ -1,22 +1,22 @@
 [
   {
-    "label": "Schnorr identification and signatures",
+    "label": "Schnorr",
     "citation": "C. P. Schnorr. Efficient signature generation by smart cards. Journal of Cryptology, 1991, pp. 161-174.",
     "doi": "10.1007/BF00196725",
     "catalogId": "CL17487",
     "checkedUtc": "2026-12-21",
-    "note": "Published construction reference for the interactive identification example; the demo’s declared group and teaching adaptations are separately scoped."
+    "note": "Teaching-group adaptations are separately scoped."
   },
   {
-    "label": "Pairing-based succinct arguments",
-    "citation": "Jens Groth. On the Size of Pairing-Based Non-interactive Arguments. Advances in Cryptology – EUROCRYPT 2016, 2016, pp. 305-326.",
+    "label": "Groth16",
+    "citation": "Jens Groth. On the Size of Pairing-Based Non-interactive Arguments. EUROCRYPT 2016, pp. 305–326.",
     "doi": "10.1007/978-3-662-49896-5_11",
     "catalogId": "CL240",
     "checkedUtc": "2026-12-21",
-    "note": "Original Groth16 construction paper cited for the proof-system comparison."
+    "note": "Groth16 comparison."
   },
   {
-    "label": "Transparent proof construction",
+    "label": "STARK report",
     "citation": "Eli Ben-Sasson, Iddo Bentov, Yinon Horesh, Michael Riabzev. Scalable, transparent, and post-quantum secure computational integrity. Cryptology ePrint Archive, Report 2018/046, 2018.",
     "doi": null,
     "catalogId": "EP2018-0046",
@@ -24,22 +24,22 @@
     "officialSource": "https://starkware.co/wp-content/uploads/2022/05/STARK-paper.pdf",
     "linkLabel": "Author-hosted report",
     "noDoiReason": "No DOI has been verified for the cited ePrint report. The author-hosted copy’s title page is dated 6 March 2018; no file-equivalence claim with later archive revisions is made.",
-    "note": "Original STARK report cited for the transparent proof-system comparison."
+    "note": "STARK comparison."
   },
   {
-    "label": "Original Fiat–Shamir approach",
-    "citation": "Amos Fiat, Adi Shamir. How To Prove Yourself: Practical Solutions to Identification and Signature Problems. Advances in Cryptology — CRYPTO ’86, LNCS 263, pp. 186–194, 1987.",
+    "label": "Fiat–Shamir",
+    "citation": "Amos Fiat, Adi Shamir. How To Prove Yourself: Practical Solutions to Identification and Signature Problems. CRYPTO ’86, 1987.",
     "doi": "10.1007/3-540-47721-7_12",
     "catalogId": "CL14559",
     "checkedUtc": "2026-12-22",
-    "note": "The original Fiat–Shamir approach grounds the non-interactive mode of the Schnorr teaching exhibit. It is distinct from Groth16’s common-reference-string construction and does not make the toy protocol a SNARK."
+    "note": "Hash-derived challenges."
   },
   {
-    "label": "SHA-256 function specification",
-    "citation": "National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015.",
+    "label": "SHA-256",
+    "citation": "NIST. Secure Hash Standard (SHS). FIPS 180-4, 2015.",
     "doi": "10.6028/NIST.FIPS.180-4",
     "catalogId": "CL18621",
     "checkedUtc": "2026-12-22",
-    "note": "Defines the SHA-2 hash functions used for transcript and commitment digests in the teaching models. Each proof protocol must still specify its own transcript framing and public statement."
+    "note": "Transcript hashing."
   }
 ]

@@ -21,7 +21,6 @@ const items = records.map((r) => {
 }).join('\n');
 const html = `<section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Published construction references for the identification example and proof-system comparison.</p>
     <ul role="list">
 ${items}
     </ul>
