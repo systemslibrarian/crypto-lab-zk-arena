@@ -25,5 +25,21 @@
     "linkLabel": "Author-hosted report",
     "noDoiReason": "No DOI has been verified for the cited ePrint report. The author-hosted copy’s title page is dated 6 March 2018; no file-equivalence claim with later archive revisions is made.",
     "note": "Original STARK report cited for the transparent proof-system comparison."
+  },
+  {
+    "label": "Original Fiat–Shamir approach",
+    "citation": "Amos Fiat, Adi Shamir. How To Prove Yourself: Practical Solutions to Identification and Signature Problems. Advances in Cryptology — CRYPTO ’86, LNCS 263, pp. 186–194, 1987.",
+    "doi": "10.1007/3-540-47721-7_12",
+    "catalogId": "CL14559",
+    "checkedUtc": "2026-12-22",
+    "note": "The original Fiat–Shamir approach grounds the non-interactive mode of the Schnorr teaching exhibit. It is distinct from Groth16’s common-reference-string construction and does not make the toy protocol a SNARK."
+  },
+  {
+    "label": "SHA-256 function specification",
+    "citation": "National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015.",
+    "doi": "10.6028/NIST.FIPS.180-4",
+    "catalogId": "CL18621",
+    "checkedUtc": "2026-12-22",
+    "note": "Defines the SHA-2 hash functions used for transcript and commitment digests in the teaching models. Each proof protocol must still specify its own transcript framing and public statement."
   }
 ]
