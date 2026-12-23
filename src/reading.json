@@ -43,6 +43,14 @@
     "note": "Transcript hashing."
   },
   {
+    "label": "Pohlig–Hellman",
+    "citation": "S. C. Pohlig, M. E. Hellman. An Improved Algorithm for Computing Logarithms over GF(p) and Its Cryptographic Significance. IEEE Trans. Inf. Theory, 1978.",
+    "doi": "10.1109/TIT.1978.1055817",
+    "catalogId": "CL18653",
+    "checkedUtc": "2026-12-23",
+    "note": "Discrete logs are easy when p − 1 has only small prime factors; the lab runs this attack on its toy group."
+  },
+  {
     "label": "Curve status notice",
     "citation": "Shared Crypto Lab notice, reviewed 12 December 2026.",
     "doi": null,

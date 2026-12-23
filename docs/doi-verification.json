@@ -79,6 +79,28 @@
       "catalogRowAtCheck": 43654,
       "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
       "fullCitationBeforePresentationCompaction": "National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015."
+    },
+    {
+      "catalogId": "CL18653",
+      "doi": "10.1109/TIT.1978.1055817",
+      "title": "An Improved Algorithm for Computing Logarithms over GF(p) and Its Cryptographic Significance",
+      "openalexTitle": "An improved algorithm for computing logarithms overGF(p)and its cryptographic significance (Corresp.)",
+      "authors": [
+        "Stephen C. Pohlig",
+        "Martin E. Hellman"
+      ],
+      "openalexFirstAuthor": "S.C. Pohlig",
+      "year": 1978,
+      "publisher": "Institute of Electrical and Electronics Engineers",
+      "venue": "IEEE Transactions on Information Theory",
+      "volume": "24",
+      "issue": "1",
+      "pages": "106-110",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/TIT.1978.1055817",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "Master Catalog DOI, title, year and authors matched to the OpenAlex record on 2026-12-23; OpenAlex prints the title without spaces around GF(p) and with the suffix (Corresp.).",
+      "editionNote": "Attack paper for the lab's toy group. The OpenAlex abstract states that logarithms over GF(p) take O(log^2 p) when p - 1 has only small prime factors and that such p must be avoided.",
+      "citation": "S. C. Pohlig, M. E. Hellman. An Improved Algorithm for Computing Logarithms over GF(p) and Its Cryptographic Significance. IEEE Trans. Inf. Theory, 1978."
     }
   ],
   "otherReferences": [
@@ -139,6 +161,12 @@
         "catalogReviewStatusAtCheck": "Reviewed",
         "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
         "selectionReason": "Defines the SHA-2 hash functions used for transcript and commitment digests in the teaching models. Each proof protocol must still specify its own transcript framing and public statement."
+      },
+      {
+        "doi": "10.1109/TIT.1978.1055817",
+        "catalogId": "CL18653",
+        "identityStatus": "Master Catalog DOI, title, year and authors matched to the OpenAlex record on 2026-12-23.",
+        "selectionReason": "The attack behind the lab's composite-order toy group: p - 1 = 2 · 3 · 7 · 13441 · q′, and the Run Pohlig–Hellman panels recover the secret modulo the small factors from the public value alone."
       }
     ]
   },
