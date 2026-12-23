@@ -86,18 +86,35 @@ npm install
 npm run dev
 ```
 
-## Curve status sources
+## Further reading
 
-- [Curve status · Dec 2026 — shared dated notice and source links](https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md).
-- [Ethereum Foundation, BN254 security warning (6 December 2026)](https://blog.ethereum.org/2026/12/06/bn254-security-warning) — **OFFICIAL ACTION**; the advisory supplies no attack, cost, or security level.
+<!-- BEGIN GENERATED FURTHER READING -->
 
-## Related Demos
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
 
-- [crypto-lab-snark-arena](https://systemslibrarian.github.io/crypto-lab-snark-arena/) — compares zk-SNARK constructions (Groth16, PLONK) and their trusted-setup tradeoffs.
-- [crypto-lab-stark-tower](https://systemslibrarian.github.io/crypto-lab-stark-tower/) — transparent, post-quantum zk-STARKs built on AIR constraints and FRI.
-- [crypto-lab-bulletproofs](https://systemslibrarian.github.io/crypto-lab-bulletproofs/) — short range proofs with no trusted setup via the inner-product argument.
-- [crypto-lab-zk-proof-lab](https://systemslibrarian.github.io/crypto-lab-zk-proof-lab/) — interactive Schnorr, commit-reveal, and Fiat-Shamir protocol walkthroughs.
-- [crypto-lab-commit-gate](https://systemslibrarian.github.io/crypto-lab-commit-gate/) — hash and Pedersen commitments demonstrating binding and hiding.
+- **Schnorr.** C. P. Schnorr. Efficient signature generation by smart cards. Journal of Cryptology, 1991, pp. 161-174. [doi:10.1007/BF00196725](https://doi.org/10.1007/BF00196725). Teaching-group adaptations are separately scoped.
+- **Groth16.** Jens Groth. On the Size of Pairing-Based Non-interactive Arguments. EUROCRYPT 2016, pp. 305–326. [doi:10.1007/978-3-662-49896-5_11](https://doi.org/10.1007/978-3-662-49896-5_11). Groth16 comparison.
+- **STARK report.** Eli Ben-Sasson, Iddo Bentov, Yinon Horesh, Michael Riabzev. Scalable, transparent, and post-quantum secure computational integrity. Cryptology ePrint Archive, Report 2018/046, 2018. [Author-hosted report](https://starkware.co/wp-content/uploads/2022/05/STARK-paper.pdf). STARK comparison.
+- **Fiat–Shamir.** Amos Fiat, Adi Shamir. How To Prove Yourself: Practical Solutions to Identification and Signature Problems. CRYPTO ’86, 1987. [doi:10.1007/3-540-47721-7_12](https://doi.org/10.1007/3-540-47721-7_12). Hash-derived challenges.
+- **SHA-256.** NIST. Secure Hash Standard (SHS). FIPS 180-4, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). Transcript hashing.
+- **Curve status notice.** Shared Crypto Lab notice, reviewed 12 December 2026. [Curve status · Dec 2026](https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md). Shared dated notice and source links.
+- **BN254 security warning.** Ethereum Foundation, 6 December 2026. [Ethereum Foundation, BN254 security warning](https://blog.ethereum.org/2026/12/06/bn254-security-warning). OFFICIAL ACTION; no attack, cost, or security level is published.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [SNARK Arena](https://systemslibrarian.github.io/crypto-lab-snark-arena/)
+- [STARK Tower](https://systemslibrarian.github.io/crypto-lab-stark-tower/)
+- [Bulletproofs](https://systemslibrarian.github.io/crypto-lab-bulletproofs/)
+- [ZK Proof Lab](https://systemslibrarian.github.io/crypto-lab-zk-proof-lab/)
+- [Commit Gate](https://systemslibrarian.github.io/crypto-lab-commit-gate/)
+
+<!-- END GENERATED RELATED DEMOS -->
 
 ## Tech
 
@@ -157,17 +174,3 @@ Jens Ernstberger et al., *zk-Bench: A Toolset for Comparative Evaluation and Per
 [nyt]: https://www.nytimes.com/2026/12/07/us/politics/nsa-encryption-ai.html
 [nyt-copy]: https://www.inquirer.com/news/nation-world/ai-national-security-break-encryption-elliptic-curve-cryptography-anthropic-openai-china-20261208.html
 [joint]: https://www.anthropic.com/news/joint-statement-cryptography
-
-## Further reading
-
-<!-- BEGIN GENERATED FURTHER READING -->
-
-- **Schnorr.** C. P. Schnorr. Efficient signature generation by smart cards. Journal of Cryptology, 1991, pp. 161-174. [doi:10.1007/BF00196725](https://doi.org/10.1007/BF00196725). Teaching-group adaptations are separately scoped.
-- **Groth16.** Jens Groth. On the Size of Pairing-Based Non-interactive Arguments. EUROCRYPT 2016, pp. 305–326. [doi:10.1007/978-3-662-49896-5_11](https://doi.org/10.1007/978-3-662-49896-5_11). Groth16 comparison.
-- **STARK report.** Eli Ben-Sasson, Iddo Bentov, Yinon Horesh, Michael Riabzev. Scalable, transparent, and post-quantum secure computational integrity. Cryptology ePrint Archive, Report 2018/046, 2018. [Author-hosted report](https://starkware.co/wp-content/uploads/2022/05/STARK-paper.pdf). STARK comparison.
-- **Fiat–Shamir.** Amos Fiat, Adi Shamir. How To Prove Yourself: Practical Solutions to Identification and Signature Problems. CRYPTO ’86, 1987. [doi:10.1007/3-540-47721-7_12](https://doi.org/10.1007/3-540-47721-7_12). Hash-derived challenges.
-- **SHA-256.** NIST. Secure Hash Standard (SHS). FIPS 180-4, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). Transcript hashing.
-
-<!-- END GENERATED FURTHER READING -->
-
-The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

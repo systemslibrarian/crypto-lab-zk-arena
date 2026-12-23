@@ -140,16 +140,21 @@ function renderHero(): HTMLElement {
       </p>
     </div>
   `;
-	const template = document.querySelector<HTMLTemplateElement>('#curve-status-template');
-	if (template) hero.appendChild(template.content.cloneNode(true));
-	hero.querySelector('#curve-status-dismiss')?.addEventListener('click', () => {
-		const notice = hero.querySelector<HTMLElement>('#curve-status-2026-12');
-		if (notice) notice.hidden = true;
-		const heading = hero.querySelector('h1');
+	return hero;
+}
+
+// The dated curve status notice opens the exhibits; dismissing it returns focus to the title.
+function renderCurveStatus(): Node {
+	const notice = document
+		.querySelector<HTMLTemplateElement>('#curve-status-template')!
+		.content.firstElementChild!.cloneNode(true) as HTMLElement;
+	notice.querySelector('#curve-status-dismiss')!.addEventListener('click', () => {
+		notice.hidden = true;
+		const heading = document.querySelector('h1');
 		heading?.setAttribute('tabindex', '-1');
 		heading?.focus();
 	});
-	return hero;
+	return notice;
 }
 
 // --- plain-language primer + guided reading path ---------------------------
@@ -1834,43 +1839,25 @@ function renderShared(): HTMLElement {
       </div>
     </div>
     <div class="reuse-grid">${items}</div>
-  `;
-	return section;
-}
-
-function renderFooter(): HTMLElement {
-	const footer = el('footer', 'lab-section site-footer');
-	footer.setAttribute('role', 'contentinfo');
-	const year = new Date().getFullYear();
-	footer.innerHTML = `
     <p class="section-footnote">
       Figures are representative orders of magnitude for typical modern systems; exact numbers
       depend on the circuit, curve, field, and parameters. Educational comparison only.
     </p>
-    <p class="footer-meta">
+  `;
+	return section;
+}
+
+// The verse is static HTML; this line needs the script (the button, the year), so it is added here.
+function renderFooterLinks(): void {
+	const links = el('p', 'footer-links');
+	links.innerHTML = `
       <a href="https://github.com/systemslibrarian/crypto-lab-zk-arena" rel="noopener" class="footer-link">View source on GitHub</a>
       <span aria-hidden="true"> · </span>
       <button id="open-shortcuts" type="button" class="footer-link footer-link--button">Keyboard shortcuts <kbd>?</kbd></button>
       <span aria-hidden="true"> · </span>
-      <span>© ${year} systemslibrarian</span>
-    </p>
-    <p class="footer-meta">
-      Related demos:
-      <a href="https://systemslibrarian.github.io/crypto-lab-snark-arena/" rel="noopener" class="footer-link">crypto-lab-snark-arena</a>
-      <span aria-hidden="true"> · </span>
-      <a href="https://systemslibrarian.github.io/crypto-lab-stark-tower/" rel="noopener" class="footer-link">crypto-lab-stark-tower</a>
-      <span aria-hidden="true"> · </span>
-      <a href="https://systemslibrarian.github.io/crypto-lab-bulletproofs/" rel="noopener" class="footer-link">crypto-lab-bulletproofs</a>
-      <span aria-hidden="true"> · </span>
-      <a href="https://systemslibrarian.github.io/crypto-lab-zk-proof-lab/" rel="noopener" class="footer-link">crypto-lab-zk-proof-lab</a>
-      <span aria-hidden="true"> · </span>
-      <a href="https://systemslibrarian.github.io/crypto-lab-commit-gate/" rel="noopener" class="footer-link">crypto-lab-commit-gate</a>
-    </p>
-    <p class="scripture">“So whether you eat or drink or whatever you do, do it all for the glory of God.” — 1 Corinthians 10:31</p>
+      <span>© ${new Date().getFullYear()} systemslibrarian</span>
   `;
-	const reading = document.querySelector<HTMLTemplateElement>('#curve-reading-template');
-	if (reading) footer.prepend(reading.content.cloneNode(true));
-	return footer;
+	document.querySelector('.scripture-footer')!.prepend(links);
 }
 
 function renderBackToTop(): HTMLElement {
@@ -1884,26 +1871,14 @@ function renderBackToTop(): HTMLElement {
 		const main = document.getElementById('main');
 		main?.focus();
 	});
-	let footerInView = false;
+	// hidden once Related demos or the footer enters view, so it never sits on
+	// top of their links.
+	const end = document.querySelector('.related-demos')!;
 	const onScroll = () => {
-		const past = window.scrollY > 600;
-		btn.hidden = !past || footerInView;
+		btn.hidden =
+			window.scrollY <= 600 || end.getBoundingClientRect().top < window.innerHeight - 50;
 	};
 	window.addEventListener('scroll', onScroll, { passive: true });
-	// hide when the footer or near-bottom enters view so it never sits on
-	// top of footer links or the final section's action buttons.
-	requestAnimationFrame(() => {
-		const footer = document.querySelector('footer.site-footer');
-		if (!footer) return;
-		const io = new IntersectionObserver(
-			([entry]) => {
-				footerInView = entry.isIntersecting;
-				onScroll();
-			},
-			{ rootMargin: '0px 0px -50px 0px' },
-		);
-		io.observe(footer);
-	});
 	return btn;
 }
 
@@ -2022,53 +1997,26 @@ function setupKeyboardLayer(): void {
 	});
 }
 
-// --- sticky scroll-spy nav -------------------------------------------------
-const NAV_ITEMS: { id: string; label: string }[] = [
-	{ id: 'primer', label: 'Primer' },
-	{ id: 'arena', label: 'Arena' },
-	{ id: 'visualizer', label: 'Sizes' },
-	{ id: 'protocol', label: 'Live ZK' },
-	{ id: 'setup', label: 'Setup' },
-	{ id: 'recommender', label: 'Recommend' },
-	{ id: 'systems', label: 'Systems' },
-	{ id: 'timeline', label: 'Milestones' },
-	{ id: 'shared', label: 'Shared' },
-];
-
-function renderNav(): HTMLElement {
-	const nav = el('nav', 'page-nav');
-	nav.setAttribute('aria-label', 'Sections');
-	const links = NAV_ITEMS.map(
-		(n) =>
-			`<a class="page-nav__link" href="#${n.id}" data-target="${n.id}">${n.label}</a>`,
-	).join('');
-	nav.innerHTML = `<div class="page-nav__inner">${links}</div>`;
+// --- exhibit strip ----------------------------------------------------------
+// One numbered cell per section of <main>, named by the section's own heading.
+// The current cell is the last section whose top has passed the line where a
+// strip link lands it (scroll-margin-top is 96px; a few px absorb rounding).
+function renderStrip(sections: HTMLElement[]): HTMLElement {
+	const nav = el('nav', 'exhibit-strip');
+	nav.setAttribute('aria-label', 'Exhibits');
+	nav.innerHTML = `<ol role="list">${sections
+		.map(
+			(s, i) =>
+				`<li><a class="exhibit-strip-item" href="#${s.id}"><span class="exhibit-strip-num" aria-hidden="true">0${i + 1}</span> ${s.querySelector('h2')!.innerHTML}</a></li>`,
+		)
+		.join('')}</ol>`;
+	const links = nav.querySelectorAll('a');
+	const update = () => {
+		const current = sections.filter((s) => s.getBoundingClientRect().top <= 104).length - 1;
+		links.forEach((l, i) => l.setAttribute('aria-current', `${i === current}`));
+	};
+	window.addEventListener('scroll', update, { passive: true });
 	return nav;
-}
-
-function setupScrollSpy(): void {
-	const links = document.querySelectorAll<HTMLAnchorElement>('.page-nav__link');
-	const byId: Record<string, HTMLAnchorElement> = {};
-	links.forEach((l) => (byId[l.dataset.target!] = l));
-	const sections = NAV_ITEMS.map((n) => document.getElementById(n.id)).filter(
-		(x): x is HTMLElement => !!x,
-	);
-	let active = '';
-	const io = new IntersectionObserver(
-		(entries) => {
-			// pick the entry highest in viewport that is intersecting
-			const visible = entries
-				.filter((e) => e.isIntersecting)
-				.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-			if (visible.length === 0) return;
-			const id = visible[0].target.id;
-			if (id === active) return;
-			active = id;
-			links.forEach((l) => l.classList.toggle('is-active', l.dataset.target === id));
-		},
-		{ rootMargin: '-30% 0px -55% 0px', threshold: 0 },
-	);
-	sections.forEach((s) => io.observe(s));
 }
 
 // --- section entry animations ----------------------------------------------
@@ -2076,7 +2024,7 @@ function setupEntryAnimations(): void {
 	const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 	if (prefersReduced) return;
 	const sections = document.querySelectorAll<HTMLElement>(
-		'main .lab-section, .cl-hero, .site-footer',
+		'main .lab-section, .cl-hero',
 	);
 	sections.forEach((s) => s.classList.add('is-pre-enter'));
 	const io = new IntersectionObserver(
@@ -2097,7 +2045,6 @@ function setupEntryAnimations(): void {
 export function mountApp(root: HTMLDivElement): void {
 	// Clear the static skeleton from index.html before mounting.
 	root.replaceChildren();
-	const shell = el('div', 'page-shell');
 	const main = el('main');
 	main.id = 'main';
 	main.setAttribute('tabindex', '-1');
@@ -2119,13 +2066,12 @@ export function mountApp(root: HTMLDivElement): void {
 	const shared = renderShared();
 	shared.id = 'shared';
 
-	main.append(primer, arena, viz, protocol, setup, recommender, systems, timeline, shared);
-	shell.append(renderHero(), renderNav(), main, renderFooter());
-	root.appendChild(shell);
-	root.appendChild(renderBackToTop());
+	const exhibits = [primer, arena, viz, protocol, setup, recommender, systems, timeline, shared];
+	main.append(renderCurveStatus(), ...exhibits);
+	root.append(renderHero(), renderStrip(exhibits), main, renderBackToTop());
+	renderFooterLinks();
 	setupKeyboardLayer();
 	requestAnimationFrame(() => {
-		setupScrollSpy();
 		setupEntryAnimations();
 	});
 }

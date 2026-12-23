@@ -216,10 +216,12 @@ main:focus {
   outline: none;
 }
 
+/* The content column: the app and the three blocks after it (Further reading,
+   Related demos, the scripture footer), so all share one left and right edge. */
 .page-shell {
   width: min(1180px, calc(100% - 32px));
   margin: 0 auto;
-  padding: clamp(20px, 4vw, 32px) 0 clamp(48px, 8vw, 96px);
+  padding: clamp(20px, 4vw, 32px) 0 0;
 }
 
 .lab-section,
@@ -512,16 +514,6 @@ main:focus {
 }
 
 /* footer */
-.site-footer {
-  text-align: center;
-}
-
-.footer-meta {
-  margin: 14px 0 0;
-  color: var(--ink-soft);
-  font-size: 0.92rem;
-}
-
 .footer-link {
   color: var(--accent);
   font-weight: 600;
@@ -609,7 +601,7 @@ main:focus {
   body, html { background: #fff !important; color: #000 !important; }
 
   /* hide things that make no sense in print */
-  .page-nav,
+  .exhibit-strip,
   .theme-toggle,
   .back-to-top,
   .kbd-overlay,
@@ -695,7 +687,7 @@ main:focus {
 @media (max-width: 640px) {
   .page-shell {
     width: min(1180px, calc(100% - 20px));
-    padding: 18px 0 56px;
+    padding: 18px 0 0;
   }
 
   .lab-section,
@@ -737,28 +729,54 @@ main:focus {
 }
 
 /* Dated shared advisory copy; dismissal lasts for the current page view. */
-.curve-status-notice{flex:1 1 100%;width:100%;min-width:0;border:1px solid var(--ink-soft);border-radius:10px;padding:1rem;color:var(--ink);background:var(--panel);line-height:1.6;}
+.curve-status-notice{border:1px solid var(--ink-soft);border-radius:10px;padding:1rem;color:var(--ink);background:var(--panel);line-height:1.6;}
 .curve-status-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
 .curve-status-heading h2{margin:0;font-size:1.2rem;color:var(--ink-strong);}
 .curve-status-dismiss{font:inherit;line-height:1.4;min-height:44px;padding:.5rem .75rem;border:1px solid var(--ink-soft);border-radius:6px;background:var(--panel);color:var(--ink-strong);cursor:pointer;}
 .curve-status-notice h3{font-size:.95rem;margin:1rem 0 .4rem;color:var(--ink-strong);}
-.curve-status-notice ul,.curve-reading-list{padding-left:1.4rem;}
-.curve-status-notice li+li,.curve-reading-list li+li{margin-top:.75rem;}
-.curve-status-notice a,.curve-reading-list a{overflow-wrap:anywhere;}
+.curve-status-notice ul{padding-left:1.4rem;}
+.curve-status-notice li+li{margin-top:.75rem;}
+.curve-status-notice a{overflow-wrap:anywhere;}
 
-#further-reading, #further-reading * { box-sizing: border-box; }
+/* The end of the page: Further reading, Related demos, the verse. */
 #further-reading {
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 1.5rem auto;
-  padding: 1rem;
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--panel);
-  color: var(--ink-strong);
-  overflow-wrap: anywhere;
 }
-#further-reading h2 { margin-top: 0; }
-#further-reading ul { padding-left: 1.25rem; }
-#further-reading li + li { margin-top: 0.9rem; }
-#further-reading a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.12em; }
+#further-reading h2,
+.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; color: var(--ink-strong); }
+#further-reading > p { margin: 0 0 .85rem; color: var(--ink-soft); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.related-demos a {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid var(--ink-soft);
+  border-radius: 999px;
+  text-decoration: none;
+}
+.related-demos a:hover,
+.related-demos a:focus-visible { border-color: var(--accent); border-radius: 999px; text-decoration: underline; }
+.scripture-footer { padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--line); color: var(--ink-soft); text-align: center; }
+.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem .9rem .85rem; }
+}
+
+/* Skeleton shown in #app until the script mounts the lab. */
+.pre-render { min-height: 100vh; padding: 60px 24px; }
+.pre-render__inner { width: min(820px, 100%); margin: 0 auto; }
+.pre-render__eyebrow {
+  margin: 0 0 12px;
+  color: var(--accent);
+  font: 700 .92rem/1 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.pre-render h1 { margin: 0 0 16px; font-size: clamp(2.4rem, 6.5vw, 5rem); line-height: .95; letter-spacing: -.02em; color: var(--ink-strong); }
+.pre-render h1 + p { margin: 0; max-width: 60ch; font-size: 1.05rem; line-height: 1.6; color: var(--ink-soft); }

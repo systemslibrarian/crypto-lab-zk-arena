@@ -57,42 +57,6 @@
       />
     </noscript>
 
-    <style>
-      /* Critical-path skeleton so FCP is immediate while the JS bundle is loading.
-         Hidden the moment the app mounts. */
-      .pre-render {
-        font-family: system-ui, "Segoe UI", sans-serif;
-        color: #ddd4e6;
-        background: linear-gradient(180deg, #12101a, #1a1624);
-        min-height: 100vh;
-        margin: 0;
-        display: grid;
-        place-items: start center;
-        padding: 60px 24px;
-      }
-      .pre-render__inner { width: min(820px, 100%); }
-      .pre-render__eyebrow {
-        margin: 0 0 12px;
-        color: #66cef7;
-        font: 700 0.92rem/1 "IBM Plex Mono", monospace;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-      }
-      .pre-render h1 {
-        margin: 0 0 16px;
-        font-size: clamp(2.4rem, 6.5vw, 5rem);
-        line-height: 0.95;
-        letter-spacing: -0.02em;
-        color: #f5f1fa;
-      }
-      .pre-render p {
-        margin: 0;
-        color: #b1a4c0;
-        line-height: 1.6;
-        max-width: 60ch;
-        font-size: 1.05rem;
-      }
-    </style>
   </head>
   <body>
 <style>
@@ -212,13 +176,6 @@
   })();
 </script>
     <!-- Shared wording: crypto-lab/docs/curve-status-2026-12.md -->
-    <template id="curve-reading-template">
-<h2 id="curve-status-sources">Curve status sources</h2>
-    <ul class="curve-reading-list">
-      <li><a href="https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md">Curve status · Dec 2026 — shared dated notice and source links</a>.</li>
-      <li><a href="https://blog.ethereum.org/2026/12/06/bn254-security-warning">Ethereum Foundation, BN254 security warning (6 December 2026)</a> — OFFICIAL ACTION; no attack, cost, or security level is published.</li>
-    </ul>
-    </template>
     <template id="curve-status-template">
 <section class="curve-status-notice" id="curve-status-2026-12" aria-labelledby="curve-status-title">
 <div class="curve-status-heading"><h2 id="curve-status-title">Curve status · Dec 2026</h2><button type="button" class="curve-status-dismiss" id="curve-status-dismiss">Dismiss curve status notice</button></div>
@@ -235,6 +192,12 @@
 <p><strong>Anthropic and OpenAI's 5 December joint statement</strong> says tests of unreleased models found weaknesses in some internet cryptography. It names no affected curve or algorithm. <strong>secp256k1 and BLS12-381 are not named as affected curves in that statement or the EF warning.</strong> “Not named” is not a security guarantee. <a href="https://www.anthropic.com/news/joint-statement-cryptography">Joint statement</a></p>
 </section>
     </template>
+    <noscript>
+      <div class="noscript-banner" role="alert">
+        <p><strong>zk-Arena</strong> is an interactive comparison and needs JavaScript enabled to run. The repository's README has a written summary of the SNARK vs STARK tradeoffs.</p>
+      </div>
+    </noscript>
+    <div class="page-shell">
     <div id="app">
       <div class="pre-render">
         <div class="pre-render__inner">
@@ -247,26 +210,44 @@
         </div>
       </div>
     </div>
-    <noscript>
-      <div class="noscript-banner" role="alert">
-        <p><strong>zk-Arena</strong> is an interactive comparison and needs JavaScript enabled to run. The repository's README has a written summary of the SNARK vs STARK tradeoffs.</p>
-      </div>
-    </noscript>
     <!-- BEGIN GENERATED FURTHER READING -->
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
     <ul role="list">
-      <li role="listitem"><strong>Schnorr.</strong> C. P. Schnorr. Efficient signature generation by smart cards. Journal of Cryptology, 1991, pp. 161-174. <a href="https://doi.org/10.1007/BF00196725" target="_blank" rel="noopener noreferrer">doi:10.1007/BF00196725</a>. Teaching-group adaptations are separately scoped.</li>
-      <li role="listitem"><strong>Groth16.</strong> Jens Groth. On the Size of Pairing-Based Non-interactive Arguments. EUROCRYPT 2016, pp. 305–326. <a href="https://doi.org/10.1007/978-3-662-49896-5_11" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-662-49896-5_11</a>. Groth16 comparison.</li>
-      <li role="listitem"><strong>STARK report.</strong> Eli Ben-Sasson, Iddo Bentov, Yinon Horesh, Michael Riabzev. Scalable, transparent, and post-quantum secure computational integrity. Cryptology ePrint Archive, Report 2018/046, 2018. <a href="https://starkware.co/wp-content/uploads/2022/05/STARK-paper.pdf" target="_blank" rel="noopener noreferrer">Author-hosted report</a>. STARK comparison.</li>
-      <li role="listitem"><strong>Fiat–Shamir.</strong> Amos Fiat, Adi Shamir. How To Prove Yourself: Practical Solutions to Identification and Signature Problems. CRYPTO ’86, 1987. <a href="https://doi.org/10.1007/3-540-47721-7_12" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-47721-7_12</a>. Hash-derived challenges.</li>
-      <li role="listitem"><strong>SHA-256.</strong> NIST. Secure Hash Standard (SHS). FIPS 180-4, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.180-4" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.180-4</a>. Transcript hashing.</li>
+      <li><strong>Schnorr.</strong> C. P. Schnorr. Efficient signature generation by smart cards. Journal of Cryptology, 1991, pp. 161-174. <a href="https://doi.org/10.1007/BF00196725" target="_blank" rel="noopener noreferrer">doi:10.1007/BF00196725</a>. Teaching-group adaptations are separately scoped.</li>
+      <li><strong>Groth16.</strong> Jens Groth. On the Size of Pairing-Based Non-interactive Arguments. EUROCRYPT 2016, pp. 305–326. <a href="https://doi.org/10.1007/978-3-662-49896-5_11" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-662-49896-5_11</a>. Groth16 comparison.</li>
+      <li><strong>STARK report.</strong> Eli Ben-Sasson, Iddo Bentov, Yinon Horesh, Michael Riabzev. Scalable, transparent, and post-quantum secure computational integrity. Cryptology ePrint Archive, Report 2018/046, 2018. <a href="https://starkware.co/wp-content/uploads/2022/05/STARK-paper.pdf" target="_blank" rel="noopener noreferrer">Author-hosted report</a>. STARK comparison.</li>
+      <li><strong>Fiat–Shamir.</strong> Amos Fiat, Adi Shamir. How To Prove Yourself: Practical Solutions to Identification and Signature Problems. CRYPTO ’86, 1987. <a href="https://doi.org/10.1007/3-540-47721-7_12" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-47721-7_12</a>. Hash-derived challenges.</li>
+      <li><strong>SHA-256.</strong> NIST. Secure Hash Standard (SHS). FIPS 180-4, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.180-4" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.180-4</a>. Transcript hashing.</li>
+      <li><strong>Curve status notice.</strong> Shared Crypto Lab notice, reviewed 12 December 2026. <a href="https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md" target="_blank" rel="noopener noreferrer">Curve status · Dec 2026</a>. Shared dated notice and source links.</li>
+      <li><strong>BN254 security warning.</strong> Ethereum Foundation, 6 December 2026. <a href="https://blog.ethereum.org/2026/12/06/bn254-security-warning" target="_blank" rel="noopener noreferrer">Ethereum Foundation, BN254 security warning</a>. OFFICIAL ACTION; no attack, cost, or security level is published.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
 
-<script type="module" src="/src/main.ts"></script>
+    <!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-snark-arena/">SNARK Arena</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-stark-tower/">STARK Tower</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-bulletproofs/">Bulletproofs</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-zk-proof-lab/">ZK Proof Lab</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-commit-gate/">Commit Gate</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
+
+    <footer class="scripture-footer">
+      <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+    </footer>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

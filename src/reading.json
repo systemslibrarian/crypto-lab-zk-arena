@@ -41,5 +41,27 @@
     "catalogId": "CL18621",
     "checkedUtc": "2026-12-22",
     "note": "Transcript hashing."
+  },
+  {
+    "label": "Curve status notice",
+    "citation": "Shared Crypto Lab notice, reviewed 12 December 2026.",
+    "doi": null,
+    "catalogId": null,
+    "checkedUtc": "2026-12-12",
+    "officialSource": "https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md",
+    "linkLabel": "Curve status · Dec 2026",
+    "noDoiReason": "A document in the Crypto Lab repository, without a DOI.",
+    "note": "Shared dated notice and source links."
+  },
+  {
+    "label": "BN254 security warning",
+    "citation": "Ethereum Foundation, 6 December 2026.",
+    "doi": null,
+    "catalogId": null,
+    "checkedUtc": "2026-12-12",
+    "officialSource": "https://blog.ethereum.org/2026/12/06/bn254-security-warning",
+    "linkLabel": "Ethereum Foundation, BN254 security warning",
+    "noDoiReason": "A blog post without a DOI.",
+    "note": "OFFICIAL ACTION; no attack, cost, or security level is published."
   }
 ]
