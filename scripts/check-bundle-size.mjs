@@ -39,8 +39,13 @@ const BUDGETS = {
 	css: 8 * 1024,
 	// Raised from 2 KB: the mandated shared crypto-lab header (self-contained
 	// inline styles + markup) is ~2.5 KB gz on its own, so 2 KB is no longer
-	// achievable. 6 KB keeps a meaningful ceiling with headroom for content.
-	html: 6 * 1024,
+	// achievable. 6 KB kept a meaningful ceiling with headroom for content.
+	//
+	// Raised from 6 KB on 31 December 2026: the shared curve status notice gained
+	// the 30 December joint statement and NIST transition dates, which took the
+	// page to 6.46 KB. The notice is reused word for word across labs, so it is
+	// not trimmed here.
+	html: 7 * 1024,
 };
 
 function fmt(n) {
